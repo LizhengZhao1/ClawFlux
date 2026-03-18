@@ -73,4 +73,10 @@ app/
     subagent_orchestrator.py Subagent 编排
 docs/
 tests/
+web/
+  src/
+    api/                  前端 API client（对齐 docs/api-contracts.md）
+    pages/                Chat/Tasks/Agents/Results 页面
+    components/           轻量 UI 组件与 Task Detail 子组件
+  vite.config.ts          本地开发代理 /api -> 后端
 ```

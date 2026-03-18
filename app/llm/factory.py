@@ -28,4 +28,13 @@ def build_llm_client(settings: Settings, role: str | None = None) -> LLMClient:
             base_url=settings.llm_base_url,
             timeout_seconds=settings.llm_timeout_seconds,
         )
+    if provider == "openai":
+        from app.llm.providers.langchain import LangChainLLMClient
+        return LangChainLLMClient(
+            model=model,
+            api_key=settings.llm_api_key,
+            base_url=settings.llm_base_url,
+            timeout_seconds=settings.llm_timeout_seconds,
+            temperature=settings.llm_temperature,
+        )
     return FakeLLMClient(model)

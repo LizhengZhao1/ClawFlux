@@ -37,6 +37,7 @@ class TaskSummaryResponse(APIModel):
     needs_user_input: bool
     needs_approval: bool
     has_rollback_points: bool
+    active_subagent_count: int
 
 
 class TaskDetailResponse(APIModel):

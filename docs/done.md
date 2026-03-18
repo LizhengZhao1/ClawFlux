@@ -13,3 +13,4 @@
 - SubAgentRun 模型与 Agent Panel 接口可用
 - 本地工具抽象存在且可测试
 - 三类本地任务闭环可运行（含 dry-run/审批语义）
+- 已提供轻量 Web 控制台（Chat Launcher/Task Board/Task Detail/Agent Panel/Result Center）并打通核心 API 闭环

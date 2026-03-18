@@ -134,6 +134,7 @@ TaskSummaryResponse:
 - needs_user_input
 - needs_approval
 - has_rollback_points
+- active_subagent_count
 
 TaskDetailResponse:
 - task_id

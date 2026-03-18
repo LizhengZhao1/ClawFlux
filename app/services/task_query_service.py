@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from uuid import UUID
 
-from app.domain.enums import TaskStatus
+from app.domain.enums import SubAgentStatus, TaskStatus
 from app.domain.models import Artifact, Checkpoint, Run, SubAgentRun, Task
 from app.events.bus import InMemoryEventBus
 from app.repositories.base import (
@@ -19,6 +19,7 @@ class TaskSummaryData:
     needs_user_input: bool
     needs_approval: bool
     has_rollback_points: bool
+    active_subagent_count: int
 
 
 @dataclass
@@ -79,11 +80,21 @@ class TaskQueryService:
 
     def _build_summary(self, task: Task) -> TaskSummaryData:
         rollback_points = self._list_rollback_points(task.task_id)
+        subagents = self._subagent_repo.list_by_task(task.task_id)
+        active_statuses = {
+            SubAgentStatus.pending,
+            SubAgentStatus.running,
+            SubAgentStatus.waiting_input,
+            SubAgentStatus.waiting_approval,
+            SubAgentStatus.blocked,
+        }
+        active_subagent_count = sum(1 for item in subagents if item.status in active_statuses)
         return TaskSummaryData(
             task=task,
             needs_user_input=task.status == TaskStatus.waiting_for_input,
             needs_approval=task.status == TaskStatus.waiting_for_approval,
             has_rollback_points=bool(rollback_points),
+            active_subagent_count=active_subagent_count,
         )
 
     def _list_rollback_points(self, task_id: UUID) -> list[Checkpoint]:

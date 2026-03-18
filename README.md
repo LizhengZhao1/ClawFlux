@@ -13,6 +13,18 @@ make run
 
 API 地址: http://127.0.0.1:8000
 
+## Web Console (MVP)
+
+前端工程在 `web/`，用于验证主交互闭环（Chat Launcher / Task Board / Task Detail / Agent Panel / Result Center）。
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+默认通过 Vite 代理 `/api/*` 到后端（见 `web/.env.example`）。
+
 ## 核心能力边界
 
 - Chat 只负责发起任务与补料
@@ -53,6 +65,7 @@ app/
   workflows/       工作流编排层
 docs/              架构与约束文档
 tests/             单元与集成测试
+web/               轻量 Web 控制台
 ```
 
 ## API 示例

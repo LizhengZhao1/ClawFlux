@@ -84,6 +84,7 @@ def list_tasks(status: TaskStatus | None = None) -> list[TaskSummaryResponse]:
             needs_user_input=summary.needs_user_input,
             needs_approval=summary.needs_approval,
             has_rollback_points=summary.has_rollback_points,
+            active_subagent_count=summary.active_subagent_count,
         )
         for summary in summaries
     ]

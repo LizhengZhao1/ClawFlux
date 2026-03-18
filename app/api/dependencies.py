@@ -19,9 +19,9 @@ from app.services.subagent_service import SubAgentService
 from app.services.task_query_service import TaskQueryService
 from app.services.task_service import TaskService
 from app.services.workflow_service import WorkflowService
-from app.tools.fake import FakeToolClient
+from app.tools.local import LocalToolClient
+from app.workflows.langgraph_orchestrator import LangGraphOrchestrator
 from app.workflows.orchestrator import StubWorkflowEngine
-from app.workflows.subagent_orchestrator import SubAgentOrchestrator
 
 task_repo = InMemoryTaskRepository()
 run_repo = InMemoryRunRepository()
@@ -34,9 +34,9 @@ runtime_repo = InMemoryRuntimeStateRepository()
 workflow = StubWorkflowEngine(run_repo, checkpoint_repo, artifact_repo, event_bus)
 event_service = EventService(event_bus)
 llm_client = build_llm_client(settings, role="planner")
-tool_client = FakeToolClient()
+tool_client = LocalToolClient()
 subagent_service = SubAgentService(subagent_repo, event_service)
-subagent_orchestrator = SubAgentOrchestrator(
+subagent_orchestrator = LangGraphOrchestrator(
     subagent_service,
     workflow,
     tool_client,

@@ -24,6 +24,7 @@ Local AI Personal Assistant 由四层交互系统组成：
 - Prompts（app/prompts）：Prompt 模板与版本化入口
 - Tools（app/tools）：本地工具抽象
 - Runtime（app/runtime）：运行时状态与 HITL 语义
+- Web Console（web/）：MVP 验证层，围绕 Task/Agent/Result 展示与操作
 
 ## 任务生命周期
 
@@ -45,3 +46,4 @@ Planning → Analyzing → Dispatching → Executing → Generating → Testing 
 - Event Bus 可替换为 WebSocket/SSE 推送
 - Repository 可以切换为 SQLAlchemy/Postgres 实现
 - LLMClient 抽象可替换 OpenAI/Anthropic/Mock Provider
+- Web Console 通过 /api 代理或 CORS 访问后端 API，页面数据完全来自结构化接口
